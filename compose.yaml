@@ -1,4 +1,3 @@
-version: '3'
 services:
 
   #running kafka without zookeeper (using KRaft)

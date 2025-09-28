@@ -3,17 +3,31 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
     <groupId>com.example.kafka</groupId>
-    <artifactId>demo</artifactId>
+    <artifactId>kafka-demo</artifactId>
     <version>0.0.1-SNAPSHOT</version>
 
     <name>kafka-demo</name>
     <description>Kafka demo project for Java</description>
+
+    <properties>
+        <slf4jVersion>2.0.17</slf4jVersion>
+    </properties>
 
     <dependencies>
         <dependency>
             <groupId>org.apache.kafka</groupId>
             <artifactId>kafka_2.13</artifactId>
             <version>3.8.1</version>
+        </dependency>
+        <dependency>
+            <groupId>org.slf4j</groupId>
+            <artifactId>slf4j-api</artifactId>
+            <version>2.0.17</version>
+        </dependency>
+        <dependency>
+            <groupId>org.slf4j</groupId>
+            <artifactId>slf4j-simple</artifactId>
+            <version>2.0.17</version>
         </dependency>
     </dependencies>
 

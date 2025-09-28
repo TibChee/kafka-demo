@@ -4,6 +4,8 @@ import org.apache.kafka.clients.consumer.ConsumerConfig;
 import org.apache.kafka.clients.consumer.ConsumerRecord;
 import org.apache.kafka.clients.consumer.ConsumerRecords;
 import org.apache.kafka.clients.consumer.KafkaConsumer;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.time.Duration;
 import java.util.List;
@@ -11,6 +13,7 @@ import java.util.Properties;
 
 public class KafkaSimpleConsumer {
 
+    private static final Logger LOGGER = LoggerFactory.getLogger(KafkaSimpleConsumer.class);
     private static final String TOPIC = "kafka.learning.orders";
     private static final String CONSUMER_GROUP_ID = "kafka-java-consumer";
     private static final String STRING_DESERIALIZER = "org.apache.kafka.common.serialization.StringDeserializer";
@@ -18,7 +21,6 @@ public class KafkaSimpleConsumer {
     private static final long POLL_TIMEOUT = 100L;
 
     public static void main(String[] args) {
-
         KafkaConsumer<String, String> consumer = getKafkaConsumer();
         consumer.subscribe(List.of(TOPIC));
         consumeMessages(consumer);
@@ -30,7 +32,8 @@ public class KafkaSimpleConsumer {
             ConsumerRecords<String, String> messages = consumer.poll(Duration.ofMillis(POLL_TIMEOUT));
 
             for (ConsumerRecord<String, String> message : messages)
-                System.out.println("Message fetched: partition=" + message.partition() + "; key=" + message.key() + "; value=" + message.value());
+                LOGGER.info("Message fetched: partition={}; offset={}; key={}; value={}",
+                        message.partition(), message.offset(), message.key(), message.value());
         }
     }
 

@@ -3,6 +3,8 @@ package com.example.kafka.demo;
 import org.apache.kafka.clients.producer.KafkaProducer;
 import org.apache.kafka.clients.producer.ProducerConfig;
 import org.apache.kafka.clients.producer.ProducerRecord;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.util.Properties;
 import java.util.Random;
@@ -10,6 +12,7 @@ import java.util.stream.IntStream;
 
 public class KafkaSimpleProducer {
 
+    private static final Logger LOGGER = LoggerFactory.getLogger(KafkaSimpleProducer.class);
     private static final String TOPIC = "kafka.learning.orders";
     private static final String STRING_SERIALIZER = "org.apache.kafka.common.serialization.StringSerializer";
     private static final String KAFKA_ENDPOINT = "localhost:9092";
@@ -33,9 +36,11 @@ public class KafkaSimpleProducer {
     }
 
     private static int getProducerId(String[] args) {
-        var producerId = 1;
-        producerId = Integer.parseInt(args[0]);
-        return producerId;
+        try {
+            return Integer.parseInt(args[0]);
+        } catch (Exception e) {
+            return  1;
+        }
     }
 
     private static void produceMessage(KafkaProducer<String, String> producer, int producerId) {
@@ -47,7 +52,7 @@ public class KafkaSimpleProducer {
                         var key = String.format("OrderId_%d", orderId);
                         var value = String.format("This is order #%d, from Producer #%d, message #%d", orderId, producerId, i);
                         ProducerRecord<String, String> kafkaRecord = new ProducerRecord<>(TOPIC, key, value);
-                        System.out.println("Sending Message: key=" + kafkaRecord.key() + "; value=" + kafkaRecord.value());
+                        LOGGER.info("Sending Message: key={}; value={}", kafkaRecord.key(), kafkaRecord.value());
                         producer.send(kafkaRecord);
                         delay();
                     });
@@ -62,6 +67,5 @@ public class KafkaSimpleProducer {
         } catch (InterruptedException e) {
             throw new RuntimeException(e);
         }
-
     }
 }

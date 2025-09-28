@@ -1,6 +1,4 @@
-# KafkaDemo
-
-
+# Kafka Spring Consumer Demo
 
 ## Kafka container preparation
 
@@ -8,7 +6,7 @@ Set up the Kafka container
 
 ### Start Kafka container
 
-    docker-compose  up -d
+    docker compose up -d
 
 ### Check if the kafka container are up and running
 
@@ -71,15 +69,10 @@ The `kafka.learning.orders` topic is needed for this demo
         --delete \
         --topic kafka.learning.orders
 
+## Compile
+
+    mvn clean install
+
 ## Run the Consumer
- 
-1. Allow to run the `KafkaSimpleConsumer` in multiple instances
-![img.png](doc/consumer.png)
-2. Run the `KafkaSimpleConsumer` in 3 different instances
 
-## Run the Producer
-1. Allow to run the `KafkaSimpleProducer` in multiple instances (see above)
-2. You can set the Produced id as an integer parameter
-3. Run the different instances with different parameters (1, 2, ...)
-
-![img.png](doc/producer.png)
+    mvn spring-boot:run
